@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dev Gift · AI Suite</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #070b12;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1.2rem;
+            color: #eef3fc;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .logo-icon {
+            background: linear-gradient(135deg, #1f3b5a, #2a5a8a);
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7bb3ff;
+            font-size: 1.8rem;
+            box-shadow: 0 6px 20px rgba(0, 80, 200, 0.2);
+        }
+
+        .logo h1 {
+            font-weight: 700;
+            font-size: 1.9rem;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #ffffff 60%, #7bb3ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo h1 span {
+            font-weight: 300;
+            background: none;
+            -webkit-text-fill-color: #7bb3ff;
+        }
+
+        .status-badge {
+            background: #141e2b;
+            padding: 0.4rem 1.4rem;
+            border-radius: 60px;
+            color: #8aacd0;
+            font-size: 0.8rem;
+            border: 1px solid #1f2f42;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-badge .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4caf50;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* Tab Navigation */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            background: #0c141e;
+            padding: 0.5rem;
+            border-radius: 1.5rem;
+            border: 1px solid #1a2633;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 0.7rem 1.8rem;
+            border-radius: 1.2rem;
+            border: none;
+            background: transparent;
+            color: #5a7493;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tab-btn i {
+            font-size: 1rem;
+        }
+
+        .tab-btn:hover {
+            color: #b6d0e8;
+            background: #1a2633;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #1f3b5a, #2a5a8a);
+            color: white;
+            box-shadow: 0 4px 15px rgba(42, 90, 138, 0.3);
+        }
+
+        /* Main Card */
+        .card {
+            background: #111922;
+            border-radius: 2.4rem;
+            padding: 2.5rem 2.8rem 2rem;
+            box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.03);
+            border: 1px solid #1a2633;
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Input Section */
+        .input-section {
+            margin-bottom: 2rem;
+        }
+
+        .input-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #5a7493;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .input-label i {
+            color: #3a5f8a;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .input-row input, .input-row select {
+            flex: 1;
+            min-width: 150px;
+            padding: 0.95rem 1.6rem;
+            border-radius: 60px;
+            border: 1px solid #1f2f42;
+            background: #0b111a;
+            color: #eef3fc;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .input-row input::placeholder {
+            color: #3d5472;
+        }
+
+        .input-row input:focus, .input-row select:focus {
+            border-color: #4a7bb0;
+            box-shadow: 0 0 0 3px rgba(74, 123, 176, 0.15);
+        }
+
+        .input-row select option {
+            background: #111922;
+            color: #eef3fc;
+        }
+
+        .btn-generate {
+            padding: 0.95rem 2.4rem;
+            border-radius: 60px;
+            border: none;
+            background: linear-gradient(135deg, #1f3b5a, #2a5a8a);
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s;
+            font-family: inherit;
+            white-space: nowrap;
+            box-shadow: 0 4px 15px rgba(42, 90, 138, 0.3);
+        }
+
+        .btn-generate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(42, 90, 138, 0.4);
+        }
+
+        .btn-generate:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-generate i {
+            font-size: 1rem;
+        }
+
+        /* Video Section */
+        .video-wrapper {
+            background: #080c15;
+            border-radius: 1.8rem;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            border: 1px solid #1a2633;
+            box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.7);
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            display: block;
+            aspect-ratio: 16 / 9;
+            background: #060a12;
+            object-fit: cover;
+        }
+
+        .placeholder {
+            color: #3d5472;
+            text-align: center;
+            padding: 4rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .placeholder i {
+            font-size: 4rem;
+            color: #1a2633;
+        }
+
+        .placeholder p {
+            font-size: 0.95rem;
+            max-width: 320px;
+            line-height: 1.6;
+        }
+
+        /* Premium Loading Animation */
+        .loading-container {
+            display: none;
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            position: relative;
+            background: linear-gradient(135deg, #0a0f18, #111922);
+            overflow: hidden;
+        }
+
+        .loading-container.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .loading-scene {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .loading-scene .road {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 30%;
+            background: linear-gradient(180deg, #1a2633 0%, #0f151e 100%);
+            animation: roadMove 3s linear infinite;
+        }
+
+        .loading-scene .road-line {
+            position: absolute;
+            bottom: 15%;
+            left: 0;
+            width: 200%;
+            height: 2px;
+            background: repeating-linear-gradient(90deg, 
+                rgba(123, 179, 255, 0.3) 0px, 
+                rgba(123, 179, 255, 0.3) 30px,
+                transparent 30px,
+                transparent 60px
+            );
+            animation: roadMove 2s linear infinite;
+        }
+
+        @keyframes roadMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .bike-container {
+            position: absolute;
+            bottom: 25%;
+            left: -100px;
+            animation: bikeRide 4s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        @keyframes bikeRide {
+            0% { 
+                transform: translateX(0) scaleX(1);
+                left: -100px;
+            }
+            45% {
+                transform: translateX(0) scaleX(1);
+            }
+            50% {
+                transform: translateX(0) scaleX(-1);
+                left: calc(100% + 50px);
+            }
+            95% {
+                transform: translateX(0) scaleX(-1);
+            }
+            100% { 
+                transform: translateX(0) scaleX(1);
+                left: -100px;
+            }
+        }
+
+        .bike {
+            position: relative;
+            width: 120px;
+            height: 80px;
+        }
+
+        .wheel {
+            position: absolute;
+            bottom: 0;
+            width: 40px;
+            height: 40px;
+            border: 4px solid #4a6a8a;
+            border-radius: 50%;
+            animation: wheelSpin 0.8s linear infinite;
+        }
+
+        .wheel::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 10px;
+            height: 10px;
+            background: #4a6a8a;
+            border-radius: 50%;
+        }
+
+        .wheel-front { right: 0; }
+        .wheel-back { left: 0; }
+
+        @keyframes wheelSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .frame {
+            position: absolute;
+            bottom: 15px;
+            left: 20px;
+            width: 80px;
+            height: 40px;
+            border: 3px solid #7bb3ff;
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+            border-bottom: none;
+        }
+
+        .frame::before {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 20px;
+            width: 3px;
+            height: 30px;
+            background: #7bb3ff;
+            transform: rotate(-20deg);
+        }
+
+        .frame::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            right: 20px;
+            width: 3px;
+            height: 30px;
+            background: #7bb3ff;
+            transform: rotate(20deg);
+        }
+
+        .handlebar {
+            position: absolute;
+            right: -5px;
+            top: 5px;
+            width: 20px;
+            height: 4px;
+            background: #7bb3ff;
+            border-radius: 2px;
+            transform: rotate(-10deg);
+        }
+
+        .handlebar::before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: -8px;
+            width: 4px;
+            height: 20px;
+            background: #7bb3ff;
+            border-radius: 2px;
+        }
+
+        .rider {
+            position: absolute;
+            bottom: 35px;
+            left: 35px;
+            width: 30px;
+            height: 50px;
+        }
+
+        .rider-body {
+            position: absolute;
+            bottom: 10px;
+            left: 5px;
+            width: 20px;
+            height: 25px;
+            background: linear-gradient(180deg, #5a8ac0, #3a6a9a);
+            border-radius: 10px 10px 5px 5px;
+            animation: riderBounce 0.8s ease-in-out infinite;
+        }
+
+        .rider-head {
+            position: absolute;
+            top: 0;
+            left: 5px;
+            width: 20px;
+            height: 20px;
+            background: #e8c9a0;
+            border-radius: 50%;
+            animation: riderBounce 0.8s ease-in-out infinite;
+        }
+
+        .rider-head::after {
+            content: '🧢';
+            position: absolute;
+            top: -8px;
+            left: -2px;
+            font-size: 18px;
+        }
+
+        .rider-arm {
+            position: absolute;
+            top: 15px;
+            right: -12px;
+            width: 15px;
+            height: 3px;
+            background: #e8c9a0;
+            border-radius: 2px;
+            transform: rotate(-30deg);
+            transform-origin: left center;
+            animation: armMove 0.8s ease-in-out infinite;
+        }
+
+        .rider-arm::before {
+            content: '';
+            position: absolute;
+            right: -5px;
+            top: -2px;
+            width: 8px;
+            height: 8px;
+            background: #e8c9a0;
+            border-radius: 50%;
+        }
+
+        @keyframes riderBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        @keyframes armMove {
+            0%, 100% { transform: rotate(-30deg); }
+            50% { transform: rotate(-10deg); }
+        }
+
+        .loading-content {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.2rem;
+            padding: 2rem;
+            background: rgba(17, 25, 34, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            border: 1px solid rgba(74, 123, 176, 0.2);
+        }
+
+        .loading-text {
+            color: #b6d0e8;
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .loading-text i {
+            color: #7bb3ff;
+            margin-right: 8px;
+        }
+
+        .progress-bar {
+            width: 280px;
+            height: 4px;
+            background: #1a2633;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2a5a8a, #7bb3ff, #2a5a8a);
+            background-size: 200% 100%;
+            border-radius: 4px;
+            animation: progressFill 2s ease-in-out infinite, shimmer 1.5s ease-in-out infinite;
+            width: 0%;
+        }
+
+        @keyframes progressFill {
+            0% { width: 0%; }
+            20% { width: 25%; }
+            50% { width: 55%; }
+            75% { width: 80%; }
+            90% { width: 95%; }
+            100% { width: 100%; }
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .loading-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .loading-dots span {
+            width: 8px;
+            height: 8px;
+            background: #3a5f8a;
+            border-radius: 50%;
+            animation: dotPulse 1.4s ease-in-out infinite;
+        }
+
+        .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes dotPulse {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.3; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Action Bar */
+        .action-bar {
+            display: none;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem 1.5rem;
+            background: #0c141e;
+            padding: 0.8rem 1.6rem;
+            border-radius: 2rem;
+            margin-bottom: 1.8rem;
+            border: 1px solid #1a2633;
+        }
+
+        .action-bar.visible {
+            display: flex;
+        }
+
+        .prompt-display {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            flex: 2 1 200px;
+        }
+
+        .prompt-display i {
+            color: #4a6a8a;
+            font-size: 0.9rem;
+        }
+
+        .prompt-display .prompt-text {
+            color: #d6e5f5;
+            font-weight: 500;
+            font-size: 1rem;
+            word-break: break-word;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #141e2b;
+            border: 1px solid #1f2f42;
+            color: #b6d0e8;
+            padding: 0.55rem 1.4rem;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            font-family: inherit;
+        }
+
+        .btn i {
+            font-size: 0.85rem;
+            color: #5a8ac0;
+        }
+
+        .btn:hover {
+            background: #1f2f42;
+            border-color: #3a5f8a;
+            color: white;
+        }
+
+        .btn-download {
+            background: #1a2d44;
+            border-color: #2a4a6a;
+        }
+
+        .btn-download i {
+            color: #7bb3ff;
+        }
+
+        .btn-download:hover {
+            background: #2a4a6a;
+            border-color: #4a7bb0;
+        }
+
+        /* Audio Player */
+        .audio-wrapper {
+            background: #080c15;
+            border-radius: 1.8rem;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #1a2633;
+            text-align: center;
+        }
+
+        .audio-wrapper audio {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            display: block;
+            border-radius: 60px;
+        }
+
+        .audio-wrapper audio::-webkit-media-controls-panel {
+            background: #1a2633;
+        }
+
+        .audio-info {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            color: #5a7493;
+            font-size: 0.85rem;
+        }
+
+        .audio-info span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .audio-info i {
+            color: #4a7bb0;
+        }
+
+        /* Footer */
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.8rem 1.5rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid #1a2633;
+            margin-top: 0.2rem;
+            font-size: 0.8rem;
+            color: #4a6585;
+        }
+
+        .footer-left {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .footer-left .attribution {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .footer-left .attribution i {
+            color: #4a7bb0;
+        }
+
+        .footer .timestamp {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .footer .dev {
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .footer .dev i {
+            color: #5a8ac0;
+            margin-right: 4px;
+        }
+
+        .footer .dev strong {
+            color: #b6d0e8;
+            font-weight: 600;
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1a2d44;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            border: 1px solid #2a4a6a;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transition: all 0.3s ease;
+            pointer-events: none;
+            z-index: 1000;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast i {
+            color: #7bb3ff;
+        }
+
+        @media (max-width: 650px) {
+            .card {
+                padding: 1.5rem 1.2rem 1.2rem;
+                border-radius: 1.8rem;
+            }
+            .logo h1 {
+                font-size: 1.4rem;
+            }
+            .action-bar {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 1rem 1.2rem;
+            }
+            .btn-group {
+                justify-content: center;
+            }
+            .prompt-display {
+                justify-content: center;
+            }
+            .footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            .input-row input, .input-row select {
+                min-width: 120px;
+            }
+            .btn-generate {
+                width: 100%;
+                justify-content: center;
+            }
+            .progress-bar {
+                width: 200px;
+            }
+            .bike {
+                transform: scale(0.8);
+            }
+            .tabs {
+                gap: 0.3rem;
+                padding: 0.3rem;
+            }
+            .tab-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 430px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .btn {
+                padding: 0.45rem 1rem;
+                font-size: 0.8rem;
+            }
+            .bike {
+                transform: scale(0.6);
+            }
+            .audio-info {
+                flex-direction: column;
+                gap: 0.5rem;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <!-- Toast Notification -->
+        <div class="toast" id="toast">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage">Copied!</span>
+        </div>
+
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-gem"></i></div>
+                <h1>Dev <span>Gift</span></h1>
+            </div>
+            <div class="status-badge">
+                <span class="dot"></span>
+                AI Suite · v2.0
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="video">
+                <i class="fas fa-video"></i> Video Generator
+            </button>
+            <button class="tab-btn" data-tab="tts">
+                <i class="fas fa-microphone"></i> Text-to-Speech
+            </button>
+        </div>
+
+        <!-- Main Card -->
+        <div class="card">
+
+            <!-- ==================== TAB 1: VIDEO GENERATOR ==================== -->
+            <div class="tab-content active" id="tab-video">
+                <!-- Input Section -->
+                <div class="input-section">
+                    <div class="input-label">
+                        <i class="fas fa-pen-fancy"></i> ENTER YOUR PROMPT
+                    </div>
+                    <div class="input-row">
+                        <input type="text" id="promptInput" placeholder="e.g. A futuristic city at sunset" />
+                        <button class="btn-generate" id="generateBtn">
+                            <i class="fas fa-wand-magic-sparkles"></i> Generate
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Video Section -->
+                <div class="video-wrapper" id="videoWrapper">
+                    <div class="placeholder" id="placeholder">
+                        <i class="fas fa-video"></i>
+                        <p>Type a prompt and click <strong>Generate</strong> to create your AI video</p>
+                    </div>
+
+                    <div class="loading-container" id="loadingContainer">
+                        <div class="loading-scene">
+                            <div class="road"></div>
+                            <div class="road-line"></div>
+                            <div class="bike-container">
+                                <div class="bike">
+                                    <div class="wheel wheel-back"></div>
+                                    <div class="wheel wheel-front"></div>
+                                    <div class="frame"></div>
+                                    <div class="handlebar"></div>
+                                    <div class="rider">
+                                        <div class="rider-head"></div>
+                                        <div class="rider-body"></div>
+                                        <div class="rider-arm"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="loading-content">
+                            <div class="loading-text">
+                                <i class="fas fa-brain"></i> AI is creating your video...
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill"></div>
+                            </div>
+                            <div class="loading-dots">
+                                <span></span><span></span><span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <video id="videoPlayer" controls style="display:none;">
+                        <source id="videoSource" src="" type="video/mp4" />
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+
+                <!-- Action Bar -->
+                <div class="action-bar" id="actionBar">
+                    <div class="prompt-display">
+                        <i class="fas fa-quote-left"></i>
+                        <span class="prompt-text" id="displayPrompt">Loading...</span>
+                    </div>
+                    <div class="btn-group">
+                        <a class="btn btn-download" id="downloadBtn" href="#" download="devgift_video.mp4">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                        <button class="btn" id="shareBtn">
+                            <i class="fas fa-share-alt"></i> Share
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== TAB 2: TEXT-TO-SPEECH ==================== -->
+            <div class="tab-content" id="tab-tts">
+                <!-- Input Section -->
+                <div class="input-section">
+                    <div class="input-label">
+                        <i class="fas fa-pen-fancy"></i> ENTER TEXT TO SPEAK
+                    </div>
+                    <div class="input-row">
+                        <input type="text" id="ttsInput" placeholder="Enter text to convert to speech..." />
+                        <select id="voiceSelect">
+                            <option value="woman1">👩 Woman 1</option>
+                            <option value="woman2">👩 Woman 2</option>
+                            <option value="woman3">👩 Woman 3</option>
+                            <option value="man1">👨 Man 1</option>
+                            <option value="man2">👨 Man 2</option>
+                            <option value="man3">👨 Man 3</option>
+                        </select>
+                        <button class="btn-generate" id="ttsGenerateBtn">
+                            <i class="fas fa-volume-up"></i> Generate Speech
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Audio Section -->
+                <div class="audio-wrapper" id="audioWrapper">
+                    <div class="placeholder" id="audioPlaceholder">
+                        <i class="fas fa-music"></i>
+                        <p>Enter text and click <strong>Generate Speech</strong> to create AI voice</p>
+                    </div>
+                    <div id="audioPlayerContainer" style="display:none;">
+                        <audio id="audioPlayer" controls>
+                            <source id="audioSource" src="" type="audio/mpeg" />
+                            Your browser does not support the audio element.
+                        </audio>
+                        <div class="audio-info" id="audioInfo">
+                            <span><i class="fas fa-quote-left"></i> <span id="ttsDisplayText">Loading...</span></span>
+                            <span><i class="fas fa-user"></i> <span id="ttsDisplayVoice">woman1</span></span>
+                            <span><i class="fas fa-globe"></i> <span id="ttsDisplayLanguage">English</span></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Bar for TTS -->
+                <div class="action-bar" id="ttsActionBar">
+                    <div class="prompt-display">
+                        <i class="fas fa-quote-left"></i>
+                        <span class="prompt-text" id="ttsDisplayPrompt">Loading...</span>
+                    </div>
+                    <div class="btn-group">
+                        <a class="btn btn-download" id="ttsDownloadBtn" href="#" download="devgift_audio.mp3">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                        <button class="btn" id="ttsShareBtn">
+                            <i class="fas fa-share-alt"></i> Share
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer">
+                <div class="footer-left">
+                    <span class="attribution" id="attributionDisplay">
+                        <i class="fas fa-at"></i> hehehe
+                    </span>
+                    <span class="timestamp" id="timestampDisplay">
+                        <i class="far fa-clock"></i> --
+                    </span>
+                </div>
+                <div class="dev">
+                    <i class="fas fa-code"></i> built by <strong>Dev Gift</strong>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ==================== TAB SWITCHING ====================
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = {
+                video: document.getElementById('tab-video'),
+                tts: document.getElementById('tab-tts')
+            };
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    const tab = this.dataset.tab;
+                    Object.keys(tabContents).forEach(key => {
+                        tabContents[key].classList.toggle('active', key === tab);
+                    });
+                });
+            });
+
+            // ==================== TOAST ====================
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+
+            function showToast(message, icon = 'fa-check-circle') {
+                toastMessage.textContent = message;
+                toast.querySelector('i').className = `fas ${icon}`;
+                toast.classList.add('show');
+                clearTimeout(toast._timeout);
+                toast._timeout = setTimeout(() => {
+                    toast.classList.remove('show');
+                }, 3000);
+            }
+
+            // ==================== VIDEO GENERATOR ====================
+            const promptInput = document.getElementById('promptInput');
+            const generateBtn = document.getElementById('generateBtn');
+            const placeholder = document.getElementById('placeholder');
+            const loadingContainer = document.getElementById('loadingContainer');
+            const videoPlayer = document.getElementById('videoPlayer');
+            const videoSource = document.getElementById('videoSource');
+            const actionBar = document.getElementById('actionBar');
+            const displayPrompt = document.getElementById('displayPrompt');
+            const downloadBtn = document.getElementById('downloadBtn');
+            const shareBtn = document.getElementById('shareBtn');
+            const attributionDisplay = document.getElementById('attributionDisplay');
+            const timestampDisplay = document.getElementById('timestampDisplay');
+
+            let currentVideoUrl = '';
+            let currentPrompt = '';
+
+            const VIDEO_API_URL = 'https://api.omegatech.app/api/ai/Txt2video';
+
+            async function generateVideo() {
+                const prompt = promptInput.value.trim();
+                if (!prompt) {
+                    showToast('Please enter a prompt first!', 'fa-exclamation-circle');
+                    promptInput.focus();
+                    return;
+                }
+
+                placeholder.style.display = 'none';
+                videoPlayer.style.display = 'none';
+                actionBar.classList.remove('visible');
+                loadingContainer.classList.add('active');
+
+                generateBtn.disabled = true;
+                generateBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
+
+                try {
+                    const response = await fetch(VIDEO_API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ prompt: prompt })
+                    });
+
+                    const apiData = await response.json();
+
+                    if (!apiData.success) {
+                        throw new Error(apiData.message || 'API returned error');
+                    }
+
+                    const videoUrl = apiData.data.videoUrl;
+                    const promptText = apiData.data.prompt;
+                    const attribution = apiData.attribution || 'Omegatech-01';
+                    const timestamp = apiData.timestamp || new Date().toISOString();
+
+                    currentVideoUrl = videoUrl;
+                    currentPrompt = promptText;
+
+                    videoSource.src = videoUrl;
+                    videoPlayer.load();
+
+                    loadingContainer.classList.remove('active');
+                    videoPlayer.style.display = 'block';
+                    actionBar.classList.add('visible');
+
+                    displayPrompt.textContent = promptText;
+                    downloadBtn.href = videoUrl;
+                    attributionDisplay.innerHTML = `<i class="fas fa-at"></i> ${attribution.replace('@', '')}`;
+                    const formattedTime = timestamp.replace('T', ' · ').slice(0, 19);
+                    timestampDisplay.innerHTML = `<i class="far fa-clock"></i> ${formattedTime}`;
+
+                    videoPlayer.play().catch(() => {});
+                    showToast('✅ Video generated successfully!');
+
+                } catch (error) {
+                    console.error('Generation error:', error);
+                    showToast('❌ Failed to generate video. Please try again.', 'fa-exclamation-circle');
+                    placeholder.style.display = 'flex';
+                    loadingContainer.classList.remove('active');
+                    videoPlayer.style.display = 'none';
+                    actionBar.classList.remove('visible');
+                } finally {
+                    generateBtn.disabled = false;
+                    generateBtn.innerHTML = '<i class="fas fa-wand-magic-sparkles"></i> Generate';
+                }
+            }
+
+            generateBtn.addEventListener('click', generateVideo);
+            promptInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') generateBtn.click();
+            });
+
+            downloadBtn.addEventListener('click', function(e) {
+                if (!currentVideoUrl) {
+                    e.preventDefault();
+                    showToast('No video to download!', 'fa-exclamation-circle');
+                }
+            });
+
+            shareBtn.addEventListener('click', async function() {
+                if (!currentVideoUrl) {
+                    showToast('No video to share!', 'fa-exclamation-circle');
+                    return;
+                }
+                if (navigator.share) {
+                    try {
+                        await navigator.share({
+                            title: 'Dev Gift AI Video',
+                            text: `AI generated video: "${currentPrompt}"`,
+                            url: currentVideoUrl,
+                        });
+                        showToast('✅ Shared successfully!');
+                    } catch (err) {
+                        if (err.name !== 'AbortError') fallbackShareVideo();
+                    }
+                } else {
+                    fallbackShareVideo();
+                }
+            });
+
+            function fallbackShareVideo() {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(currentVideoUrl)
+                        .then(() => showToast('✅ Video link copied!'))
+                        .catch(() => promptCopyVideo());
+                } else {
+                    promptCopyVideo();
+                }
+            }
+
+            function promptCopyVideo() {
+                const input = prompt('📋 Copy this link:', currentVideoUrl);
+                if (input !== null) {
+                    const temp = document.createElement('input');
+                    temp.value = currentVideoUrl;
+                    document.body.appendChild(temp);
+                    temp.select();
+                    try {
+                        document.execCommand('copy');
+                        showToast('✅ Link copied!');
+                    } catch (e) {
+                        showToast('⚠️ Copy manually.', 'fa-exclamation-circle');
+                    }
+                    document.body.removeChild(temp);
+                }
+            }
+
+            // ==================== TEXT-TO-SPEECH ====================
+            const ttsInput = document.getElementById('ttsInput');
+            const voiceSelect = document.getElementById('voiceSelect');
+            const ttsGenerateBtn = document.getElementById('ttsGenerateBtn');
+            const audioPlaceholder = document.getElementById('audioPlaceholder');
+            const audioPlayerContainer = document.getElementById('audioPlayerContainer');
+            const audioPlayer = document.getElementById('audioPlayer');
+            const audioSource = document.getElementById('audioSource');
+            const ttsActionBar = document.getElementById('ttsActionBar');
+            const ttsDisplayPrompt = document.getElementById('ttsDisplayPrompt');
+            const ttsDisplayText = document.getElementById('ttsDisplayText');
+            const ttsDisplayVoice = document.getElementById('ttsDisplayVoice');
+            const ttsDisplayLanguage = document.getElementById('ttsDisplayLanguage');
+            const ttsDownloadBtn = document.getElementById('ttsDownloadBtn');
+            const ttsShareBtn = document.getElementById('ttsShareBtn');
+
+            let currentAudioUrl = '';
+            let currentTtsText = '';
+            let currentTtsVoice = '';
+
+            const TTS_API_URL = 'https://api.omegatech.app/api/ai/text2speech-v3';
+
+            async function generateTTS() {
+                const text = ttsInput.value.trim();
+                const voice = voiceSelect.value;
+
+                if (!text) {
+                    showToast('Please enter text to speak!', 'fa-exclamation-circle');
+                    ttsInput.focus();
+                    return;
+                }
+
+                audioPlaceholder.style.display = 'none';
+                audioPlayerContainer.style.display = 'none';
+                ttsActionBar.classList.remove('visible');
+
+                ttsGenerateBtn.disabled = true;
+                ttsGenerateBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
+
+                try {
+                    const response = await fetch(TTS_API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            text: text,
+                            voice: voice,
+                            language: 'English'
+                        })
+                    });
+
+                    const apiData = await response.json();
+
+                    if (!apiData.success) {
+                        throw new Error(apiData.message || 'API returned error');
+                    }
+
+                    const audioUrl = apiData.audio;
+                    const promptText = apiData.text;
+                    const voiceUsed = apiData.voice;
+                    const language = apiData.language || 'English';
+                    const attribution = apiData.attribution || 'Omegatech-01';
+                    const timestamp = apiData.timestamp || new Date().toISOString();
+
+                    currentAudioUrl = audioUrl;
+                    currentTtsText = promptText;
+                    currentTtsVoice = voiceUsed;
+
+                    audioSource.src = audioUrl;
+                    audioPlayer.load();
+
+                    audioPlaceholder.style.display = 'none';
+                    audioPlayerContainer.style.display = 'block';
+                    ttsActionBar.classList.add('visible');
+
+                    ttsDisplayPrompt.textContent = `"${promptText}"`;
+                    ttsDisplayText.textContent = promptText;
+                    ttsDisplayVoice.textContent = voiceUsed;
+                    ttsDisplayLanguage.textContent = language;
+                    ttsDownloadBtn.href = audioUrl;
+
+                    attributionDisplay.innerHTML = `<i class="fas fa-at"></i> ${attribution.replace('@', '')}`;
+                    const formattedTime = timestamp.replace('T', ' · ').slice(0, 19);
+                    timestampDisplay.innerHTML = `<i class="far fa-clock"></i> ${formattedTime}`;
+
+                    audioPlayer.play().catch(() => {});
+                    showToast('✅ Audio generated successfully!');
+
+                } catch (error) {
+                    console.error('TTS generation error:', error);
+                    showToast('❌ Failed to generate audio. Please try again.', 'fa-exclamation-circle');
+                    audioPlaceholder.style.display = 'flex';
+                    audioPlayerContainer.style.display = 'none';
+                    ttsActionBar.classList.remove('visible');
+                } finally {
+                    ttsGenerateBtn.disabled = false;
+                    ttsGenerateBtn.innerHTML = '<i class="fas fa-volume-up"></i> Generate Speech';
+                }
+            }
+
+            ttsGenerateBtn.addEventListener('click', generateTTS);
+            ttsInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') ttsGenerateBtn.click();
+            });
+
+            ttsDownloadBtn.addEventListener('click', function(e) {
+                if (!currentAudioUrl) {
+                    e.preventDefault();
+                    showToast('No audio to download!', 'fa-exclamation-circle');
+                }
+            });
+
+            ttsShareBtn.addEventListener('click', async function() {
+                if (!currentAudioUrl) {
+                    showToast('No audio to share!', 'fa-exclamation-circle');
+                    return;
+                }
+                if (navigator.share) {
+                    try {
+                        await navigator.share({
+                            title: 'Dev Gift AI Audio',
+                            text: `AI generated speech: "${currentTtsText}"`,
+                            url: currentAudioUrl,
+                        });
+                        showToast('✅ Shared successfully!');
+                    } catch (err) {
+                        if (err.name !== 'AbortError') fallbackShareAudio();
+                    }
+                } else {
+                    fallbackShareAudio();
+                }
+            });
+
+            function fallbackShareAudio() {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(currentAudioUrl)
+                        .then(() => showToast('✅ Audio link copied!'))
+                        .catch(() => promptCopyAudio());
+                } else {
+                    promptCopyAudio();
+                }
+            }
+
+            function promptCopyAudio() {
+                const input = prompt('📋 Copy this link:', currentAudioUrl);
+                if (input !== null) {
+                    const temp = document.createElement('input');
+                    temp.value = currentAudioUrl;
+                    document.body.appendChild(temp);
+                    temp.select();
+                    try {
+                        document.execCommand('copy');
+                        showToast('✅ Link copied!');
+                    } catch (e) {
+                        showToast('⚠️ Copy manually.', 'fa-exclamation-circle');
+                    }
+                    document.body.removeChild(temp);
+                }
+            }
+
+            console.log('🚀 Dev Gift AI Suite ready');
+            console.log('📡 Video API:', VIDEO_API_URL);
+            console.log('📡 TTS API:', TTS_API_URL);
+        })();
+    </script>
+</body>
+</html>
